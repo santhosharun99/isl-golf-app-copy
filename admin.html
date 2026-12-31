@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin sign in · ISL Golf App</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ISL Golf">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<script type="module" src="pwa.js"></script>
+<link rel="stylesheet" href="site.css">
+<style>
+form>*+*{margin-top:18px}#show{font-size:1.125rem;margin-top:4px;min-height:48px}
+#msg:empty{display:none}.alt{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-underline-offset:4px}
+#islInstall{bottom:calc(76px + env(safe-area-inset-bottom))!important;font-size:16px!important}#islInstall span{font-size:16px!important}
+@media (min-width:900px){#islInstall{bottom:12px!important}}
+</style>
+</head>
+<body data-login="admin">
+<header id="top"></header>
+<main class="wc">
+  <section class="top stack">
+    <h1>Admin sign in</h1>
+    <p id="help">For ISL staff only.</p>
+  </section>
+  <section class="pad stack">
+    <form id="f" autocomplete="on">
+      <label class="fl"><span id="emT">Email address</span><input class="in" id="em" type="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+      <div><label class="fl"><span>Password</span><input class="in" id="pw" type="password" autocomplete="current-password" autocapitalize="none" required></label>
+      <button class="link" type="button" id="show" aria-pressed="false">Show password</button></div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <button class="big" id="go" type="submit">Sign in</button>
+    </form>
+  </section>
+</main>
+<nav id="nav" aria-label="Main"></nav>
+<script type="module" src="player-login.js"></script>
+</body>
+</html>

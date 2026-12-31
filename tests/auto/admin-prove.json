@@ -1,0 +1,66 @@
+[
+ {
+  "section": "details",
+  "file": "adminpages.js",
+  "from": "city: v => patchCity(id, { city: tidy(v) || null })",
+  "to": "city: async v => {}",
+  "expect": "city: \"Bengaluru\" is in the database",
+  "why": "the City box saves nothing"
+ },
+ {
+  "section": "details",
+  "file": "adminpages.js",
+  "from": "box.innerHTML = `<h1>Event details</h1>",
+  "to": "box.innerHTML = `<h1 style=\"width:2000px\">Event details</h1>",
+  "expect": "Event details: no sideways scroll",
+  "why": "a heading 2000 pixels wide"
+ },
+ {
+  "section": "regs",
+  "file": "adminpages.js",
+  "from": "if (to === \"registered\" && left() === 0 && !confirm(",
+  "to": "if (0 && !confirm(",
+  "expect": "giving a place in a full event asks",
+  "why": "no question when the event is full"
+ },
+ {
+  "section": "text",
+  "file": "site.js",
+  "from": "<span>${esc(s.name)}</span></b>`",
+  "to": "<span>${s.name}</span></b>`",
+  "expect": "no typed code ran on any admin page",
+  "why": "sponsor names are not made safe"
+ },
+ {
+  "section": "groups",
+  "file": "app.html",
+  "from": "start_hole: Math.min(H, Math.max(1, g.hole || 1))",
+  "to": "start_hole: 1",
+  "expect": "holes 1 and 10",
+  "why": "every group is saved on hole 1"
+ },
+ {
+  "section": "scores",
+  "file": "app.html",
+  "from": "if(old != null) del.push({ r, h }); return;",
+  "to": "return;",
+  "expect": "one hole corrected, one cleared",
+  "why": "clearing a hole does nothing"
+ },
+ {
+  "section": "cards",
+  "file": "app.html",
+  "from": "if(up.length){ const { error } = await supabaseClient.from(\"hole_scores\").upsert(up); if(error) return toast(",
+  "to": "if(0){ const error = 0; if(error) return toast(",
+  "expect": "the paper card becomes the official score",
+  "why": "the paper card's scores are not saved"
+ },
+ {
+  "section": "nav",
+  "file": "app.html",
+  "from": "S.ready = true; $(\"#loading\")",
+  "to": "console.error(\"boom\"); S.ready = true; $(\"#loading\")",
+  "expect": "nav: no errors, failed requests or other hosts",
+  "why": "an error in the console"
+ }
+]

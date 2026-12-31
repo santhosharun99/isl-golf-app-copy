@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Golf events, ISL Golf App</title>
+<meta name="description" content="Golf events from ISL. See dates and courses, register, and watch live.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="site.css">
+<script type="module" src="pwa.js"></script>
+<script type="module" src="public.js"></script>
+<style>
+h1:focus{outline:none}
+.big{position:relative}.big .vh{left:0;top:0}
+.link{display:inline-flex;align-items:center;min-height:48px;font-size:1.125rem}
+.topx .link{white-space:nowrap}
+.sp:not(.part):not(.fly){flex-wrap:wrap}
+/* event tiles */
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}.pad>*+h2{margin-top:32px}
+.tile{border:2px solid var(--ink);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.tile p{overflow-wrap:anywhere}
+.also{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:1rem}.also>span{line-height:30px}.also>div{display:flex;flex-wrap:wrap;gap:6px 18px}.also .brand{font-size:1rem}.also .lgi{height:26px;max-width:80px}.also .brand.wm .lgi{height:36px;max-width:130px}.also .ini{width:26px;height:26px}
+.have{border:1.5px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:14px}
+/* game card */
+.play{display:grid;border:2px solid var(--ink);border-radius:16px;overflow:hidden;margin-top:22px}.play img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}.play>div{padding:18px;display:flex;flex-direction:column;gap:14px;justify-content:center}.play .kind{font-weight:700;margin:-8px 0 0}
+.go{display:grid;gap:10px;margin-top:auto}
+.now{justify-self:start;align-self:flex-start;width:max-content;background:var(--ink);color:#fff;border-radius:8px;padding:4px 12px;font-size:1rem;font-weight:700}
+/* form */
+.form{display:grid;gap:22px;max-width:620px}.form .in{display:block}.lab{display:block;font-weight:700;font-size:1.125rem;margin-bottom:6px}.lab small{font-size:1rem;font-weight:500;color:var(--quiet)}
+.in[aria-invalid=true]{border-color:var(--mark)}.err{display:block;color:var(--mark);font-weight:700;font-size:1.125rem;margin-top:6px}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#formmsg:empty{position:absolute}.err:empty{display:none!important}
+.big[aria-disabled=true]{background:var(--soft);color:#4C5C54;border-color:var(--line);cursor:wait}
+/* watch */
+.vid{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;background:var(--ink)}
+.top.has-vid{padding-bottom:0}.top.has-vid .vid{width:calc(100% + 40px);margin:14px -20px 0}
+.under{padding:18px 20px 0}.under:empty{display:none}
+.shots{display:grid;gap:22px}.shots figure{min-width:0}.shots img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--soft);border-radius:10px}.shots figcaption{font-weight:700;margin-top:8px;overflow-wrap:anywhere}
+.shows{display:grid;gap:26px}.show{border:2px solid var(--ink);border-radius:16px;overflow:hidden;min-width:0}.about{padding:18px;display:flex;flex-direction:column;gap:14px}.about h2,.about p{overflow-wrap:anywhere}
+.morelist{display:grid;gap:10px}
+/* the bars must never slide over the YouTube player */
+body[data-page=watch] #top{position:static}
+@media (max-height:600px),(orientation:landscape) and (max-width:899px){body[data-page=watch]{padding-bottom:0}body[data-page=watch] #nav{position:static}}
+@media (max-width:365px){.tile{padding:14px}}
+@media (min-width:900px){
+  .tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.play{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:24px}.play img{max-height:300px}.play>div{padding:28px 32px}
+  .shows{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.show.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);align-items:center}.show.wide .about{padding:28px 32px}.morelist{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .wc.v{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
+  .top.has-vid{padding-bottom:30px}.top.has-vid .vid{width:100%;margin:18px 0 0}.under{padding:18px 0 0}
+}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<div id="main"></div>
+<nav id="nav" aria-label="Main"></nav>
+<noscript><p style="padding:20px">This page needs JavaScript. Please turn it on in your browser, then open the page again.</p></noscript>
+</body>
+</html>

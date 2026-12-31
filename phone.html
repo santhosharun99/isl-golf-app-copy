@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open on your phone</title>
+<link rel="stylesheet" href="site.css"><style>main{max-width:560px;margin:0 auto;padding:40px 20px;text-align:center}#qr{width:min(320px,80vw);margin:24px auto;display:block;background:#fff}p{font-size:18px}#l{overflow-wrap:anywhere;font-weight:700}</style></head>
+<body><main><h1>Open on your phone</h1><p>Put your phone on the same Wi-Fi as this Mac. Then point its camera at this code and tap the link.</p><div id="qr"></div><p id="l"></p>
+<p>To switch it off, close the Terminal window that opened this page.</p></main>
+<script type="module">
+const link = decodeURIComponent(location.hash.slice(1)), ok = /^http:\/\/[\d.]+:8090\/open\/[\w-]+$/.test(link), qr = document.getElementById("qr");
+document.getElementById("l").textContent = ok ? link : "Double-click Open On Phone in the app's folder to get a code.";
+if (ok) { const mod = await import("./vendor/qrcode.js"), q = (mod.default || mod)(0, "M"); q.addData(link); q.make(); qr.innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }); }
+</script></body></html>

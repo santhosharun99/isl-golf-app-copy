@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My round · ISL Golf App</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ISL Golf">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<script type="module" src="pwa.js"></script>
+<link rel="stylesheet" href="site.css">
+<style>
+
+.slot:empty,.web,.web10{display:none}
+.ctr{text-align:center}
+/* yellow head */
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stats>div{background:#fff;border-radius:12px;padding:10px 3px;text-align:center;flex:1 1 0;min-width:min-content}.stats .hl{background:var(--ink);color:#fff}
+.stats b{display:block;font-size:1.125rem;white-space:nowrap}.stats span{font-size:1rem;font-weight:600;line-height:1.15;display:block;margin-top:3px}
+.hcp{display:flex;gap:14px;align-items:center;font-size:1rem;line-height:1.3}.hcp>b{flex:none;font-size:2rem;min-width:56px;text-align:center}.hcp strong{display:block}
+select.in{min-height:52px;font-size:1.125rem;padding:0 10px}
+/* list of holes */
+.split .top h1+p{margin-top:8px}.nines{margin-top:28px!important}.nine h2{padding-bottom:8px;border-bottom:2px solid var(--ink)}.nines>*+*{margin-top:18px}
+.hr{display:grid;grid-template-columns:minmax(0,1fr) auto 72px;gap:0 8px;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--line);scroll-margin:120px 0}
+.hi{display:flex;gap:8px;align-items:center;font-size:1rem;line-height:1.25;min-width:0;min-height:60px}.hi>b{font-size:1.5rem;min-width:max(38px,1.75em);flex:none}.hi sup{display:block;color:var(--mark);font:700 1.5rem/10px Figtree,sans-serif;height:9px;letter-spacing:-1px}.hi strong{font-size:1.125rem}.hi i{font-style:normal;white-space:nowrap}.hi i+i{display:block}
+.tag{grid-column:1/-1;justify-self:start;font-weight:700;font-size:1rem;background:var(--y);border-radius:4px;padding:2px 10px;margin-bottom:6px}
+.st{display:flex;gap:5px}.st button{width:46px;height:52px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-size:1.5rem;font-weight:700;line-height:1;padding:0;touch-action:manipulation}.st button[data-d="1"]{background:var(--ink);color:#fff}
+.st input{width:46px;height:52px;border:2px solid #7E8F86;border-radius:12px;text-align:center;font-size:1.25rem;font-weight:800;background:#fff;padding:0;color:var(--ink);opacity:1}
+.st .birdie,.st .eagle{border-color:var(--mark);border-radius:50%}.st .eagle{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--mark)}.st .bogey{border-color:var(--ink)}.st .dbl{background:#4C5C54;border-color:#4C5C54;color:#fff}
+.st button:disabled{opacity:.35;cursor:default}
+.rs{font-size:1rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.rs small{display:block;font-size:1rem;font-weight:600}
+.hr>.slot{grid-column:1/-1;margin-top:10px}.hr .sp{min-height:52px;padding:6px 14px}
+.er{grid-column:1/-1;margin-top:8px;font-size:1rem;font-weight:700;color:var(--mark)}.er button{margin-left:8px;color:var(--ink)}.er:empty{display:none}
+.sub{display:flex;gap:16px;align-items:center;background:var(--y);border-radius:0 0 10px 10px;padding:10px 14px;font-weight:700}.sub small{display:block;font-size:1rem;font-weight:500}.sub .pts:empty{display:none}.sub b{margin-left:auto;font-size:1.5rem}
+.wide .sp:not(.fly){min-height:84px}
+.how summary{font-weight:700;font-size:1.125rem;min-height:48px;cursor:pointer;padding-top:10px}.how p{margin-top:8px;font-size:1rem}
+.bar{display:flex;gap:8px;flex-wrap:wrap}.bar button{min-height:48px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-size:1rem;font-weight:700;padding:4px 14px}.bar [aria-pressed=true]{background:var(--ink);color:#fff}
+.steps{display:flex;gap:8px}.steps span{flex:1;text-align:center;font-size:1rem;font-weight:700;padding:10px 6px;border-radius:12px;background:var(--soft)}.steps .on{background:var(--ink);color:#fff}
+/* leaderboard */
+.hero{display:flex;flex-wrap:wrap;gap:6px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 10px;text-align:center}.hero>div{flex:1 1 0;min-width:min-content}.hero span{display:block;font-size:1rem;font-weight:600;line-height:1.2;overflow-wrap:break-word}.hero b{display:block;font-size:1.5rem;margin:5px 0 2px;white-space:nowrap}
+.hero>div>span:first-child{min-height:2.4em;display:grid;place-items:end center}.hero .txt{font-size:1.125rem;white-space:normal}
+.lb{font-size:1.125rem}.lb th{font-size:1rem;text-align:center;vertical-align:bottom;line-height:1.15}.lb td{text-align:center}.lb td:nth-child(2),.lb th:nth-child(2){text-align:left}.lb .num{font-size:1rem}.lb td b{font-size:1.125rem}.lb th:first-child,.lb td:first-child{padding-left:6px;text-align:left}
+.lb strong{overflow-wrap:anywhere;line-height:1.2;display:block}.lb small{display:block;font-size:1rem;color:var(--quiet);overflow-wrap:anywhere}.lb mark{display:inline-block;background:var(--ink);color:#fff;border-radius:4px;font-size:1rem;font-weight:700;line-height:1.2;padding:2px 8px;margin-top:4px}
+.lb td b{white-space:nowrap}
+.lb small.so{color:var(--ink);font-weight:600}.lb .q td{background:#EDF2EE}.lb .me td{background:var(--y)}.lb .me small{color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ring{display:block;width:min(100%,290px);margin:14px auto 0}.sum{font-size:1.25rem;font-weight:700;text-align:center}
+#pill{pointer-events:none;position:fixed;z-index:30;left:0;right:0;bottom:calc(67px + env(safe-area-inset-bottom));background:#FFE27A;color:var(--ink);font-size:1rem;font-weight:700;padding:10px 20px;text-align:center;border-top:2px solid var(--ink)}
+#pill:empty{display:none}/* room for the message is always there, so the last holes do not move when it comes or goes */body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+#islInstall{bottom:calc(76px + env(safe-area-inset-bottom))!important;font-size:16px!important}#islInstall span{font-size:16px!important}
+html{overflow-anchor:none}.isback{background:var(--soft);border-radius:12px;padding:12px 14px}
+.rs em{display:block;font-style:normal;font-weight:600;color:var(--quiet)}.rs .odd{color:var(--mark);font-weight:700}
+.kept{background:#FFE27A;border-radius:12px;padding:12px 14px}
+body:has(#pill:not(:empty)) #islInstall{display:none!important}
+@media (max-width:430px){.stats b{font-size:1rem}}
+@media (max-width:365px){.top,.pad{padding-inline:14px}.hi>b{min-width:32px;font-size:1.25rem}.hr{grid-template-columns:minmax(0,1fr) auto 58px;gap:0 5px}.hi{gap:4px}.st{gap:3px}.st button{width:44px}.st input{width:44px}.lb td,.lb th{padding:12px 2px}.stats{gap:5px}.stats b{font-size:1rem}.hero b{font-size:1.125rem}.lb{font-size:1rem}}
+@media (min-width:900px){
+  .lb small.ph{display:none}body{padding-bottom:84px}.web{display:revert}.web10{display:block}#pill{bottom:0}#islInstall{bottom:12px!important}
+  .wc.split{grid-template-columns:300px minmax(0,1fr);gap:32px}.split .top{padding:24px 20px}.split h1{font-size:1.75rem}.split .stats{display:grid;grid-template-columns:1fr 1fr}.split .stats b{font-size:1.5rem}.wl>*+*{margin-top:20px}.split .wl{position:sticky;top:108px;}
+  .hr{scroll-margin:110px 0}
+  .band .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:8px 40px;align-items:center}.band .top>*{margin-top:0;grid-column:1}.band .top>.slot{grid-column:2;grid-row:1/4}.band .top:has(.slot:empty){grid-template-columns:minmax(0,1fr)}
+  .hero>div>span:first-child{min-height:0}.hero b{font-size:2rem}.hero .txt{font-size:1.25rem}.lb{font-size:1.25rem}.lb th{font-size:1rem}.lb .num{font-size:1.25rem}.lb td b{font-size:1.25rem}.lb mark{margin:0 0 0 10px}.lb strong{display:inline}
+  .ring{width:min(100%,380px)}
+}
+@media (min-width:1181px){.nines.two{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;align-items:start}.nines.two>*+*{margin-top:0}.nines .wide{order:3;grid-column:1/-1;margin-top:28px!important}}
+@media (min-width:900px) and (max-width:1180px){.hi i+i{display:inline}.hi i.y::after{content:", "}.nines{display:flex;flex-direction:column}.nines .wide{order:3}}
+</style>
+</head>
+<body data-install="1">
+<header id="top"></header>
+<main id="main"><p class="pad" id="loading">Loading your round. Please wait.</p></main>
+<div id="pill" role="status"></div><div id="live" class="vh" aria-live="polite"></div>
+<nav id="nav" aria-label="Main"></nav>
+<script type="module" src="player.js"></script>
+</body>
+</html>

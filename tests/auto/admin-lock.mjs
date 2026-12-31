@@ -1,0 +1,27 @@
+/* Tries every way to turn a player into an admin. TAG=alk node tests/auto/admin-lock.mjs */
+import { readFileSync } from "node:fs";
+process.env.TAG ||= "alk"; const env = await import("../env.mjs"), { sql, api, token, up, down, ADMIN, uid, mail, PW } = env; let n = 0, bad = 0;
+const ok = (t, c, x) => { n++; if (!c) { bad++; console.log("FAIL " + t, x === undefined ? "" : JSON.stringify(x)); } else console.log("PASS " + t); };
+const refused = q => { try { sql(q); return ""; } catch (e) { return String(e.stderr || e.message); } }, isStaff = async tok => (await api("/rest/v1/rpc/is_staff", { tok, method: "POST", body: {} })).body;
+const forced = q => sql(`begin; set local session_replication_role = replica; ${q}; commit;`);   // writes a wrong row on purpose, past all guards
+const accounts = (tok, body) => api("/functions/v1/accounts", { tok, method: "POST", body });
+const E = up(); try {
+  const P = await token(mail(1)), A = await token(ADMIN); ok("an admin is an admin", await isStaff(A) === true); ok("a player is not", await isStaff(P) === false);
+  for (const [t, tok] of [["a player", P], ["an admin", A], ["a visitor", undefined]]) for (const [m, path, body] of [["POST", "staff", { email: mail(1) }], ["PATCH", `staff?email=eq.${ADMIN}`, { email: mail(1) }], ["DELETE", `staff?email=eq.${ADMIN}`]]) { const r = await api("/rest/v1/" + path, { tok, method: m, body }); ok(`${t} cannot ${m} the admin list`, r.status >= 400, r); }
+  ok("the admin list is unchanged", sql(`select count(*) from public.staff where email='${ADMIN}'`) === "1" && sql(`select count(*) from public.staff where email='${mail(1)}'`) === "0");
+  ok("a player's login cannot be put in the admin list", /cannot become an admin/.test(refused(`insert into public.staff(email) values ('${mail(1)}')`)));
+  sql(`update public.participants set login_id='test-${env.TAG || process.env.TAG}-mail@test.invalid' where login_id='${uid(2)}'`); ok("nor a player who signs in with an email address", /cannot become an admin/.test(refused(`insert into public.staff(email) values ('test-${process.env.TAG}-mail@test.invalid')`)));
+  ok("an email without a login cannot be an admin", /login of this admin first/.test(refused(`insert into public.staff(email) values ('nobody-${process.env.TAG}@test.invalid')`)));
+  { const r = await api("/rest/v1/participants", { tok: A, method: "POST", body: { city_id: E.event, full_name: "Test Sneaky", login_id: ADMIN } }); ok("an admin's login cannot be entered as a player", r.status >= 400 && /login of an admin/.test(JSON.stringify(r.body)), r); }
+  { const r = await api(`/rest/v1/participants?login_id=eq.${uid(3)}`, { tok: A, method: "PATCH", body: { login_id: ADMIN } }); ok("nor given to a player later", r.status >= 400, r); }
+  { const r = await accounts(P, { email: mail(1), password: "abcdef1", admin: true }); ok("a player cannot make logins", r.status === 403, r); }
+  { const r = await accounts(A, { email: mail(1), password: "abcdef1", admin: true }); ok("not even an admin can make a player an admin through the app", r.body.results?.[0]?.ok === false, r); ok("still a player", await isStaff(await token(mail(1))) === false); }
+  { const r = await accounts(A, { email: ADMIN, password: "stolen-1" }); ok("the player page cannot change an admin's password", r.body.results?.[0]?.ok === false, r); ok("the admin's password still works", !!await token(ADMIN)); }
+  // a fault puts a wrong row in the list anyway
+  forced(`insert into public.staff(email,user_id) select email,id from auth.users where email='${mail(1)}'`); ok("a wrong row in the admin list gives a player nothing", await isStaff(P) === false); { const r = await api("/rest/v1/registrations?select=id", { tok: P }); ok("and opens no admin data", r.status >= 400 || !r.body.length, r); const w = await api("/rest/v1/rpc/whoami", { tok: P, method: "POST", body: {} }); ok("whoami agrees", w.body.is_staff === false, w); } forced(`delete from public.staff where email='${mail(1)}'`);
+  forced(`update public.staff set user_id=(select id from auth.users where email='${mail(1)}') where email='${ADMIN}'`); ok("a row that names another login gives nobody admin rights", await isStaff(P) === false && await isStaff(A) === false); sql(`update public.staff set full_name=full_name where email='${ADMIN}'`); ok("and is put right by saving it again", await isStaff(A) === true);
+  { const r = await fetch("http://127.0.0.1:54321/auth/v1/user", { method: "PUT", headers: { apikey: readFileSync(new URL("../../config.js", import.meta.url), "utf8").match(/sb_publishable_\w+/)[0], Authorization: "Bearer " + P, "Content-Type": "application/json" }, body: JSON.stringify({ data: { is_staff: true, role: "admin" } }) }); ok("a player can only write notes about themselves, which count for nothing", await isStaff(await token(mail(1))) === false, r.status); }
+  // an admin login is deleted and somebody makes a new login with the same address
+  sql(`update auth.users set email='gone-${process.env.TAG}@test.invalid' where email='${ADMIN}'`); sql(`update auth.users set email='${ADMIN}' where email='${mail(4)}'`); ok("a new login with an old admin's address is not an admin", await isStaff(await token(ADMIN)) === false);
+} finally { sql(`delete from public.staff where email='${ADMIN}'; delete from auth.users where email like 'gone-${process.env.TAG}%'`); down(); }
+console.log(`${n} checks, ${n - bad} passed, ${bad} failed`); process.exit(bad ? 1 : 0);

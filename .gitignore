@@ -1,0 +1,9 @@
+# real players' details, login hashes and keys: never commit
+supabase/seed.sql
+supabase/functions/.env
+supabase/.temp
+supabase/.branches
+node_modules/
+.DS_Store
+.tools/
+__pycache__/

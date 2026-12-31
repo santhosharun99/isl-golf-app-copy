@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocket Fairway, online golf game, ISL Golf App</title>
+<meta name="description" content="Pocket Fairway is an online golf game for everyone. No sign in needed.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="game/game.css">
+<style>
+html,body{height:100%;overscroll-behavior:none}body{display:flex;flex-direction:column;height:100dvh;min-height:420px;padding:0}
+#top{flex:none}#nav,#contact{display:none}#game{flex:1;min-height:0}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main id="game"></main>
+<nav id="nav" aria-label="Main"></nav>
+<script type="module">
+import { frame } from "./site.js";
+import { startGame } from "./game/game.js";
+frame("game", null, '<a class="ab" href="index.html">Back to Home</a>');
+await document.fonts?.load?.('800 40px Unbounded').catch(() => {});
+window.golf = await startGame(document.getElementById("game"));
+// the score lasts while the person keeps playing: leaving the page, or being away for more than a minute, starts a new game
+let away = 0; document.addEventListener("visibilitychange", () => { if (document.hidden) away = Date.now(); else if (away && Date.now() - away > 60000) location.reload(); });
+addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
+</script>
+</body>
+</html>
